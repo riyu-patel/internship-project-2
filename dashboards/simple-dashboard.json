@@ -1,0 +1,31 @@
+{
+  "annotations": { "list": [] },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Total Requests (by endpoint)",
+      "targets": [
+        {
+          "expr": "sum by (endpoint) (rate(app_requests_total[1m]))",
+          "format": "time_series"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "type": "graph",
+      "title": "Request Latency (histogram summary)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(app_request_latency_seconds_bucket[1m])) by (le, endpoint))",
+          "format": "time_series"
+        }
+      ],
+      "id": 2
+    }
+  ],
+  "title": "Simple App Observability",
+  "schemaVersion": 16,
+  "version": 1
+}
+
